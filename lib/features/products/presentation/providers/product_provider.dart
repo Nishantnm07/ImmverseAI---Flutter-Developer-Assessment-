@@ -17,39 +17,90 @@ class ProductProvider extends ChangeNotifier {
   static const int _limit = 12;
 
   Future<void> loadInitial() async {
-    isLoading = true; error = null; _skip = 0; hasMore = true; products.clear(); notifyListeners();
+    isLoading = true;
+    error = null;
+    _skip = 0;
+    hasMore = true;
+    products.clear();
+    notifyListeners();
     try {
       final result = await repository.getProducts(skip: 0, limit: _limit);
-      products.addAll(result); _skip = result.length; hasMore = result.length == _limit;
+      products.addAll(result);
+      _skip = result.length;
+      hasMore = result.length == _limit;
       categories = await repository.getCategories();
-    } catch (e) { error = _message(e); }
-    finally { isLoading = false; notifyListeners(); }
+    } catch (e) {
+      error = _message(e);
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> loadMore() async {
     if (isLoadingMore || !hasMore || isLoading) return;
-    isLoadingMore = true; notifyListeners();
+    isLoadingMore = true;
+    notifyListeners();
     try {
-      final result = await repository.getProducts(skip: _skip, limit: _limit,
-        category: selectedCategory, search: searchQuery, sortBy: sortBy, order: sortOrder);
-      products.addAll(result); _skip += result.length; hasMore = result.length == _limit;
-    } catch (e) { error = _message(e); }
-    finally { isLoadingMore = false; notifyListeners(); }
+      final result = await repository.getProducts(
+          skip: _skip,
+          limit: _limit,
+          category: selectedCategory,
+          search: searchQuery,
+          sortBy: sortBy,
+          order: sortOrder);
+      products.addAll(result);
+      _skip += result.length;
+      hasMore = result.length == _limit;
+    } catch (e) {
+      error = _message(e);
+    } finally {
+      isLoadingMore = false;
+      notifyListeners();
+    }
   }
 
   Future<void> refresh() async {
-    isLoading = true; error = null; _skip = 0; hasMore = true; products.clear(); notifyListeners();
+    isLoading = true;
+    error = null;
+    _skip = 0;
+    hasMore = true;
+    products.clear();
+    notifyListeners();
     try {
-      final result = await repository.getProducts(skip: 0, limit: _limit,
-        category: selectedCategory, search: searchQuery, sortBy: sortBy, order: sortOrder);
-      products.addAll(result); _skip = result.length; hasMore = result.length == _limit;
-    } catch (e) { error = _message(e); }
-    finally { isLoading = false; notifyListeners(); }
+      final result = await repository.getProducts(
+          skip: 0,
+          limit: _limit,
+          category: selectedCategory,
+          search: searchQuery,
+          sortBy: sortBy,
+          order: sortOrder);
+      products.addAll(result);
+      _skip = result.length;
+      hasMore = result.length == _limit;
+    } catch (e) {
+      error = _message(e);
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
   }
 
-  Future<void> applySearch(String value) async { searchQuery = value.trim().isEmpty ? null : value.trim(); await refresh(); }
-  Future<void> applyCategory(String? value) async { selectedCategory = value; await refresh(); }
-  Future<void> applySort(String? value) async { sortBy = value; await refresh(); }
+  Future<void> applySearch(String value) async {
+    searchQuery = value.trim().isEmpty ? null : value.trim();
+    await refresh();
+  }
+
+  Future<void> applyCategory(String? value) async {
+    selectedCategory = value;
+    await refresh();
+  }
+
+  Future<void> applySort(String? value) async {
+    sortBy = value;
+    await refresh();
+  }
+
   String _message(Object e) {
     if (e is DioException) {
       switch (e.type) {
@@ -65,7 +116,9 @@ class ProductProvider extends ChangeNotifier {
           return 'Unable to load data. Please try again.';
       }
     }
-    if (e is FormatException) return 'Invalid response received from the server.';
+    if (e is FormatException) {
+      return 'Invalid response received from the server.';
+    }
     return 'Unable to load data. Please try again.';
   }
 }

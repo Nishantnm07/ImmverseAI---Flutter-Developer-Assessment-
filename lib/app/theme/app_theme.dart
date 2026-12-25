@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -8,14 +7,12 @@ class AppTheme {
       seedColor: const Color(0xFF3659E3),
     ),
     scaffoldBackgroundColor: const Color(0xFFF7F8FC),
-
     appBarTheme: const AppBarTheme(
       backgroundColor: Color(0xFFF7F8FC),
       surfaceTintColor: Colors.transparent,
       centerTitle: false,
       elevation: 0,
     ),
-
     cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 0.5,
@@ -23,7 +20,6 @@ class AppTheme {
         borderRadius: BorderRadius.circular(16),
       ),
     ),
-
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
